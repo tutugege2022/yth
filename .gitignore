@@ -1,0 +1,13 @@
+# Logs
+logs
+*.Logs
+pnpm-debug.log*
+
+node_modules
+
+# Editor directories and files
+.DS_Store
+.gitconfig
+
+stats.html
+

@@ -1,0 +1,86 @@
+// 将 less 主题变量同步为运行时 CSS 变量，便于在样式中统一使用
+// 需要先引入 theme.less 后再引入本文件
+
+:root,
+.theme-light {
+  /* 主题主色 */
+  --color-primary: @primary-color;
+  --color-primary-hover: @primary-color-hover;
+  --color-primary-active: @primary-color-active;
+  --color-primary-outline: @primary-color-outline;
+
+  /* 功能色 */
+  --color-success: @success-color;
+  --color-warning: @warning-color;
+  --color-error: @error-color;
+  --color-info: @info-color;
+
+  /* 文本、边框、背景 */
+  --color-text: @text-color;
+  --color-text-secondary: @text-color-secondary;
+  --color-text-disabled: @text-color-disabled;
+  --color-border: @border-color-base;
+  --color-border-split: @border-color-split;
+  --color-bg-base: @background-color-base;
+  --color-bg-light: @background-color-light;
+
+  /* 圆角、阴影、间距、字号 */
+  --radius-sm: @border-radius-sm;
+  --radius: @border-radius-base;
+  --radius-lg: @border-radius-lg;
+  --radius-xl: @border-radius-xl;
+
+  --shadow-base: @box-shadow-base;
+  --shadow-secondary: @box-shadow-secondary;
+  --shadow-light: @box-shadow-light;
+  --shadow-heavy: @box-shadow-heavy;
+
+  --space-xs: @spacing-xs;
+  --space-sm: @spacing-sm;
+  --space-md: @spacing-md;
+  --space-lg: @spacing-lg;
+  --space-xl: @spacing-xl;
+  --space-xxl: @spacing-xxl;
+
+  --font-family: @font-family;
+  --font-size-base: @font-size-base;
+  --font-size-lg: @font-size-lg;
+  --font-size-sm: @font-size-sm;
+
+  /* 内容区域统一浅色背景（设计建议：接近 Apple 的纸面白） */
+  --content-surface-bg: #ffffff;
+
+  /* 菜单（浅色） */
+  --menu-bg: #ffffff;
+  --menu-item-color: @text-color;
+  --menu-item-color-hover: @primary-color;
+  --menu-item-bg-hover: @background-color-light;
+  --menu-item-color-selected: @primary-color;
+  --menu-item-bg-selected: @background-color-light;
+
+  /* 窗口/标题背景（浅色） */
+  --window-header-bg: linear-gradient(135deg, @primary-color 0%, @primary-color-hover 100%);
+}
+
+/* 深色主题覆盖 */
+.theme-dark {
+  --color-text: @dark-text-color;
+  --color-text-secondary: @dark-text-color-secondary;
+  --color-bg-base: @dark-bg;
+  --color-bg-light: @dark-bg-elevated;
+  --color-border: @dark-border-color;
+
+  /* 菜单（深色） */
+  --menu-bg: @dark-bg;
+  --menu-item-color: @dark-text-color;
+  --menu-item-color-hover: @dark-text-color;
+  --menu-item-bg-hover: @dark-bg-elevated;
+  --menu-item-color-selected: @dark-text-color;
+  --menu-item-bg-selected: @primary-color;
+
+  /* 内容区域统一浅色背景（深色主题同样使用浅色，提高可读性） */
+  --content-surface-bg: #ffffff;
+
+  /* 窗口/标题背景（深色） */
+  --window-header-bg: linear-gradient(135deg, @primary-color 0%, @primary-color-hover 100%);
+}

@@ -1,0 +1,2 @@
+import{d as a,a1 as s,a0 as e,a5 as t,a2 as l,a8 as p,_ as r}from"./vue-NvganAAQ.js";const i={class:"page-header"},o={class:"page-title"},d={key:0,class:"page-extra"},x=a({__name:"index",props:{title:{}},setup:a=>(x,c)=>(r(),s("div",i,[e("h1",o,l(a.title),1),x.$slots.extra?(r(),s("div",d,[p(x.$slots,"extra")])):t("",!0)]))});export{x as _};
+//# sourceMappingURL=index.vue_vue_type_style_index_0_scoped_5a296403_lang-CNuBPRSY.js.map

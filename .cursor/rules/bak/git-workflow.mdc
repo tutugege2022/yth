@@ -1,0 +1,81 @@
+# Git 工作流与代码提交规范
+
+## Husky 配置
+
+项目使用 Husky v9 进行 Git hooks 管理，配置文件位于 `.husky/` 目录。
+
+### 当前配置
+- **.husky/pre-commit** - 提交前自动运行 lint-staged
+- **package.json** - 已清理重复的 husky 配置
+
+### 工作流程
+1. 开发者提交代码
+2. Husky 触发 pre-commit hook
+3. lint-staged 运行代码检查和格式化
+4. 通过检查后允许提交
+
+## lint-staged 配置
+
+### 配置文件
+```json
+{
+  "lint-staged": {
+    "*.{js,ts,vue}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}
+```
+
+### 执行流程
+1. **ESLint 检查** - 运行代码质量检查并自动修复
+2. **Prettier 格式化** - 统一代码格式
+3. **只处理暂存文件** - 只对 Git 暂存区的文件进行处理
+
+## 代码提交规范
+
+### 提交信息格式
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+### 类型说明
+- **feat** - 新功能
+- **fix** - 修复 bug
+- **docs** - 文档更新
+- **style** - 代码格式调整
+- **refactor** - 代码重构
+- **test** - 测试相关
+- **chore** - 构建过程或辅助工具的变动
+- **perf** - 性能优化
+- **build** - 构建系统或外部依赖变动
+- **ci** - CI 配置文件和脚本变动
+- **revert** - 回滚提交
+
+### 提交示例
+```bash
+# 新功能
+feat(dashboard): 添加数据可视化图表
+
+# 修复 bug
+fix(api): 修复用户列表接口返回数据格式错误
+
+# 文档更新
+docs(readme): 更新项目安装说明
+
+# 代码重构
+refactor(components): 重构用户组件，提取公共逻辑
+
+# 性能优化
+perf(router): 优化路由懒加载性能
+```
+
+description:
+globs:
+alwaysApply: false
+---

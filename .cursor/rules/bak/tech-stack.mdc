@@ -1,0 +1,324 @@
+
+# fe-integration-om 项目技术栈与开发规范
+
+## 项目概述
+这是一个基于 Vue 3 + TypeScript + Vite 的现代化前端项目，用于丝路国脉一体化智能运维平台。项目采用 JWT Token 通过 URL 传递的方式进行接口鉴权，无需实现登录授权功能。
+
+## 核心技术栈
+
+### 前端框架
+- **Vue 3.5.13**: 使用 Composition API 和 `<script setup>` 语法
+- **TypeScript 5.8.3**: 严格的类型检查，提升代码质量
+- **Vite 6.3.5**: 现代化的构建工具，快速开发体验
+
+### UI 组件库
+- **Ant Design Vue 4.2.6**: 企业级 UI 组件库，提供丰富的组件和设计规范
+
+### 状态管理
+- **Pinia 3.0.3**: Vue 3 推荐的状态管理库，替代 Vuex
+
+### 路由管理
+- **Vue Router 4.5.1**: Vue 3 官方路由管理器
+
+### 国际化
+- **Vue I18n 11.1.11**: 多语言支持，支持中英文切换
+
+### HTTP 客户端
+- **Axios 1.11.0**: HTTP 请求库，用于 API 调用
+
+### 工具库
+- **dayjs 1.11.13**: 轻量级日期处理库
+- **lodash 4.17.21**: 一个提供模块化、高性能及额外功能的现代 JavaScript 实用工具库。
+
+### 图标库
+- **@ant-design/icons-vue 7.0.1**: 图标库
+
+### 图表库
+- **echarts 6.0.0**: 开源可视化图表库
+
+### 开发工具
+- **MockJS 1.1.0**: 数据模拟，支持开发阶段的数据模拟
+- **ESLint 9.32.0**: 代码质量检查
+- **Prettier 3.6.2**: 代码格式化
+- **TypeScript 5.8.3**: 类型检查
+- **vue-tsc 2.2.8**: Vue TypeScript 编译器
+
+### 构建分析工具
+- **rollup-plugin-visualizer 6.0.3**: 构建产物分析
+- **vite-bundle-analyzer 1.1.0**: Vite 构建分析
+
+### 代码规范工具
+- **@commitlint/cli 19.8.1**: 提交信息检查
+- **@commitlint/config-conventional 19.8.1**: 约定式提交配置
+
+## 项目结构规范
+
+### 目录结构
+```
+fe-integration-om/
+├── src/
+│   ├── api/           # API 接口管理
+│   │   ├── interceptor.ts  # Axios 拦截器
+│   │   ├── modules/        # API 模块
+│   │   └── urls.ts         # API 地址配置
+│   ├── assets/        # 静态资源
+│   ├── components/    # 公共组件
+│   ├── config/        # 配置文件
+│   │   ├── env.ts     # 环境配置
+│   │   └── index.ts   # 主配置
+│   ├── directives/    # 自定义指令
+│   │   ├── directives.ts  # 指令实现
+│   │   └── index.ts       # 指令注册
+│   ├── layout/        # 布局组件
+│   │   ├── config/    # 布局配置
+│   │   │   └── menu.ts # 菜单配置
+│   │   └── index.vue  # 主布局
+│   ├── locale/        # 国际化配置
+│   │   ├── i18n.ts    # i18n 配置
+│   │   └── lang/      # 语言文件
+│   │       ├── en.ts  # 英文
+│   │       └── zh.ts  # 中文
+│   ├── mock/          # 数据模拟
+│   │   └── index.ts   # Mock 配置
+│   ├── router/        # 路由配置
+│   │   ├── index.ts   # 路由实例
+│   │   └── routes.ts  # 路由定义
+│   ├── store/         # 状态管理
+│   ├── types/         # TypeScript 类型定义
+│   ├── utils/         # 工具函数
+│   │   └── Storage.ts # 存储工具
+│   ├── views/         # 页面组件
+│   │   ├── dashboard/     # 仪表板
+│   │   ├── assetManagement/ # 资产管理
+│   │   ├── dhMonitor/      # 动环监控
+│   │   ├── inspectManagement/ # 巡检管理
+│   │   ├── networkTopo/    # 网络拓扑
+│   │   └── home/           # 首页
+│   ├── App.vue        # 根组件
+│   ├── main.ts        # 应用入口
+│   ├── style.css      # 全局样式
+│   └── global.d.ts    # 全局类型声明
+├── env/               # 环境变量配置
+├── public/            # 静态资源
+├── .cursor/           # Cursor 编辑器配置
+│   └── rules/         # Cursor 规则
+├── .husky/            # Git hooks
+├── .vscode/           # VS Code 配置
+├── vite.config.ts     # Vite 配置
+├── tsconfig.json      # TypeScript 配置
+├── package.json       # 项目依赖
+└── README.md          # 项目说明
+```
+
+### 文件命名规范
+- 组件文件使用 PascalCase: `UserProfile.vue`
+- 工具文件使用 camelCase: `dateUtils.ts`
+- 常量文件使用 UPPER_SNAKE_CASE: `API_CONSTANTS.ts`
+- 类型定义文件使用 camelCase: `userTypes.ts`
+
+## 构建配置
+
+### Vite 配置特点
+- **环境变量管理**: 支持多环境配置
+- **路径别名**: `@` 指向 `src` 目录
+- **代理配置**: 开发环境 API 代理
+- **代码分割**: 智能的 manualChunks 配置
+- **构建优化**: 生产环境压缩和优化
+- **分析工具**: 集成构建产物分析
+
+### 代码分割策略
+```typescript
+manualChunks: {
+  vue: ['vue'],
+  router: ['vue-router'],
+  i18n: ['vue-i18n'],
+  ui: ['ant-design-vue'],
+  utils: ['axios', 'pinia', 'lodash'],
+  mock: ['mockjs'],
+}
+```
+
+### TypeScript 配置
+- **严格模式**: 启用所有严格检查
+- **路径映射**: 支持 `@` 别名
+- **现代特性**: 支持 ES2023 特性
+- **类型检查**: 严格的类型安全
+
+## 编码规范
+
+### Vue 组件规范
+1. **使用 Composition API 和 `<script setup>` 语法**
+```vue
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+// 组件逻辑
+</script>
+```
+
+2. **组件命名使用 PascalCase**
+3. **Props 定义使用 TypeScript 接口**
+4. **事件命名使用 kebab-case**
+
+### TypeScript 规范
+1. **严格类型检查**: 启用 `strict: true`
+2. **接口定义**: 为所有数据结构定义接口
+3. **类型导入**: 使用 `import type` 导入类型
+4. **避免 any**: 尽量使用具体类型，必要时使用 `unknown`
+
+### 样式规范
+1. **使用 scoped 样式**: 避免样式污染
+2. **CSS 类名使用 kebab-case**
+3. **优先使用 CSS 变量**: 便于主题切换
+
+### 国际化规范
+1. **所有用户可见文本使用多语言 key**
+2. **语言文件按功能模块组织**
+3. **支持中英文切换**
+
+## API 接口规范
+
+### JWT Token 处理
+- **Token 获取**: 从 URL 参数获取 token
+- **请求拦截**: 自动添加 Authorization 头
+- **错误处理**: 统一的错误处理机制
+- **响应处理**: 统一的响应数据格式
+
+### 接口配置
+```typescript
+// 请求拦截器
+request.interceptors.request.use((config) => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('token');
+  
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  
+  return config;
+});
+```
+
+## 开发流程规范
+
+### 代码提交
+1. **提交前自动检查**: 使用 Husky + lint-staged
+2. **代码格式化**: 使用 Prettier
+3. **代码质量检查**: 使用 ESLint
+4. **提交信息规范**: 使用 commitlint
+
+### 环境配置
+- **开发环境**: `npm run dev`
+- **Mock 模式**: `npm run dev:mock`
+- **生产构建**: `npm run build`
+- **代码检查**: `npm run lint`
+- **代码格式化**: `npm run format`
+
+### API 调用规范
+1. **统一使用 Axios 拦截器**
+2. **错误处理统一化**
+3. **请求/响应数据格式化**
+4. **JWT Token 自动处理**
+
+## 性能优化建议
+
+### 代码分割
+- 路由级别的代码分割
+- 组件懒加载
+- 第三方库按需引入
+- 智能的 manualChunks 配置
+
+### 缓存策略
+- 静态资源缓存
+- API 响应缓存
+- 组件缓存
+- 构建产物缓存
+
+### 构建优化
+- Tree shaking
+- 压缩优化
+- 资源优化
+- 构建分析
+
+## 安全规范
+
+### 数据安全
+1. **敏感信息不暴露**: 环境变量管理
+2. **输入验证**: 前端数据验证
+3. **XSS 防护**: 内容安全策略
+
+### 权限控制
+1. **路由权限**: 基于角色的路由控制
+2. **组件权限**: 条件渲染
+3. **API 权限**: 请求拦截器
+4. **JWT Token 验证**: URL 参数传递
+
+## 测试规范
+
+### 单元测试
+- 组件测试
+- 工具函数测试
+- 状态管理测试
+
+### 集成测试
+- 路由测试
+- API 集成测试
+- 用户交互测试
+
+## 部署规范
+
+### 环境配置
+- 开发环境: `.env.development`
+- 生产环境: `.env.production`
+- 测试环境: `.env.test`
+
+### 构建配置
+- 资源压缩
+- 代码分割
+- 环境变量注入
+- 构建产物分析
+
+## 常见问题解决
+
+### TypeScript 相关
+1. **类型错误**: 检查接口定义和类型导入
+2. **模块解析**: 检查 `tsconfig.json` 配置
+3. **严格模式**: 遵循严格类型检查规则
+
+### Vue 相关
+1. **响应式问题**: 使用 `ref`、`reactive` 等响应式 API
+2. **生命周期**: 使用 `onMounted`、`onUnmounted` 等
+3. **组件通信**: 使用 Props、Emit、Provide/Inject
+
+### 构建相关
+1. **依赖问题**: 检查 `package.json` 版本兼容性
+2. **路径别名**: 确保 `vite.config.ts` 和 `tsconfig.json` 配置一致
+3. **环境变量**: 使用 `import.meta.env` 访问环境变量
+
+## 最佳实践
+
+### 代码组织
+1. **单一职责**: 每个文件/组件只负责一个功能
+2. **可复用性**: 提取公共组件和工具函数
+3. **可维护性**: 清晰的代码结构和注释
+
+### 性能优化
+1. **懒加载**: 路由和组件懒加载
+2. **缓存**: 合理使用缓存策略
+3. **优化**: 定期进行性能分析和优化
+
+### 用户体验
+1. **加载状态**: 提供友好的加载提示
+2. **错误处理**: 优雅的错误处理和用户提示
+3. **响应式设计**: 适配不同屏幕尺寸
+
+### 工程化
+1. **自动化**: 使用 Git hooks 自动化代码检查
+2. **规范化**: 统一的代码风格和提交规范
+3. **可维护性**: 清晰的文档和注释 
+
+### 用户体验
+1. **加载状态**: 提供友好的加载提示
+2. **错误处理**: 优雅的错误处理和用户提示
+3. **响应式设计**: 适配不同屏幕尺寸 

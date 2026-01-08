@@ -1,0 +1,2 @@
+import{b as e}from"./vue-NvganAAQ.js";const l={TABLE_REFRESH_INTERVAL:5e3,ENABLE_AUTO_REFRESH:!0};function a(l){const{intervalMs:a,enabledByDefault:t=!0,onTick:u}=l,s=e(null),r=e(t),n=()=>{s.value&&(clearInterval(s.value),s.value=null)},o=()=>{r.value&&(n(),s.value=setInterval(()=>{u()},a))};return{isAutoRefreshEnabled:r,startAutoRefresh:o,stopAutoRefresh:n,toggleAutoRefresh:()=>{r.value=!r.value,r.value?o():n()}}}export{l as R,a as u};
+//# sourceMappingURL=useAutoRefresh-BJqaB6Sb.js.map

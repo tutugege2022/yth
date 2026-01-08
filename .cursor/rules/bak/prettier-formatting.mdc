@@ -1,0 +1,120 @@
+# Prettier 代码格式化规范
+
+## 配置文件
+
+项目使用 `.prettierrc.js` 作为 Prettier 配置文件，采用现代 ES 模块语法。
+
+## 格式化规则
+
+### 基础配置
+```javascript
+{
+  printWidth: 100,        // 单行最大长度
+  tabWidth: 2,           // 缩进空格数
+  useTabs: false,        // 使用空格而非 Tab
+  semi: true,            // 语句末尾使用分号
+  singleQuote: true,     // 使用单引号
+  endOfLine: 'auto',     // 行尾符自动处理
+}
+```
+
+### 文件特定配置
+```javascript
+{
+  overrides: [
+    {
+      files: '*.html',
+      options: {
+        parser: 'html',
+      },
+    },
+  ],
+}
+```
+
+## 格式化规则详解
+
+### 1. 行长度控制
+- **printWidth: 100** - 单行最大 100 字符
+- 超过长度自动换行
+- 保持代码可读性
+
+### 2. 缩进规范
+- **tabWidth: 2** - 使用 2 个空格缩进
+- **useTabs: false** - 使用空格而非 Tab
+- 确保跨平台一致性
+
+### 3. 引号使用
+- **singleQuote: true** - 优先使用单引号
+- 字符串使用单引号
+- 模板字符串使用反引号
+
+### 4. 分号规范
+- **semi: true** - 语句末尾使用分号
+- 提高代码可读性
+- 避免 ASI（自动分号插入）问题
+
+### 5. 行尾处理
+- **endOfLine: 'auto'** - 自动处理行尾符
+- 兼容 Windows 和 Unix 系统
+- 避免 Git 行尾符冲突
+
+
+## 常见格式化示例
+
+### Vue 组件格式化
+```vue
+<!-- 格式化前 -->
+<template>
+<div class="container">
+<h1>{{ title }}</h1>
+<p>{{ description }}</p>
+</div>
+</template>
+
+<script setup lang="ts">
+const title = ref('Hello World')
+const description = ref('This is a description')
+</script>
+
+<!-- 格式化后 -->
+<template>
+  <div class="container">
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+const title = ref('Hello World');
+const description = ref('This is a description');
+</script>
+```
+
+### TypeScript 代码格式化
+```typescript
+// 格式化前
+interface User{name:string;age:number;email?:string}
+const user:User={name:'John',age:30,email:'john@example.com'}
+const users:User[]=[user,{name:'Jane',age:25}]
+
+// 格式化后
+interface User {
+  name: string;
+  age: number;
+  email?: string;
+}
+
+const user: User = {
+  name: 'John',
+  age: 30,
+  email: 'john@example.com',
+};
+
+const users: User[] = [user, { name: 'Jane', age: 25 }];
+```
+
+description:
+globs:
+alwaysApply: false
+---

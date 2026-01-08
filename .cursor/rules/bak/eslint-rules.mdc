@@ -1,0 +1,176 @@
+# ESLint 规则详细说明
+
+## 配置文件
+
+项目使用 [.eslintrc.js](mdc:.eslintrc.js) 作为 ESLint 配置文件，采用现代 ES 模块语法。
+
+## 继承的配置
+
+### 基础配置
+- `plugin:vue/vue3-essential` - Vue 3 核心规则
+- `eslint:recommended` - ESLint 推荐规则
+- `@vue/typescript/recommended` - Vue + TypeScript 推荐规则
+- `@vue/eslint-config-typescript` - Vue + TypeScript 增强规则
+- `plugin:import/recommended` - 导入检查规则
+- `plugin:import/typescript` - TypeScript 导入规则
+- `prettier` - Prettier 兼容规则
+
+## 核心规则详解
+
+### Vue 组件规则
+
+#### 组件命名规范
+```javascript
+'vue/component-name-in-template-casing': ['error', 'PascalCase']
+```
+- 模板中的组件名称必须使用 PascalCase
+- 例如：`<UserProfile />` 而不是 `<user-profile />`
+
+#### 组件 Prop 规范
+```javascript
+'vue/require-default-prop': 'error',
+'vue/require-prop-types': 'error'
+```
+- 所有 prop 必须有类型定义
+- 所有 prop 必须有默认值（除非是必需的）
+
+#### 组件结构规范
+```javascript
+'vue/multi-word-component-names': 'off',
+'vue/singleline-html-element-content-newline': ['off']
+```
+- 允许单单词组件名称
+- 不强制单行 HTML 元素换行
+
+### TypeScript 规则
+
+#### 类型安全
+```javascript
+'@typescript-eslint/no-explicit-any': 'warn',
+'@typescript-eslint/explicit-function-return-type': 'warn'
+```
+- 警告使用 `any` 类型
+- 建议为函数添加明确的返回类型
+
+#### 导入规范
+```javascript
+'@typescript-eslint/consistent-type-imports': 'error',
+'import/no-unresolved': [2, { ignore: ['^@'] }]
+```
+- 强制使用 `import type` 导入类型
+- 忽略 `@` 开头的路径别名
+
+#### 变量使用
+```javascript
+'@typescript-eslint/no-unused-vars': [
+  'error',
+  { vars: 'all', args: 'after-used', ignoreRestSiblings: true }
+]
+```
+- 禁止未使用的变量和参数
+- 允许 rest 参数的未使用部分
+
+### 代码风格规则
+
+#### 引号使用
+```javascript
+quotes: [
+  2,
+  'single',
+  {
+    avoidEscape: true,
+    allowTemplateLiterals: true,
+  },
+]
+```
+- 使用单引号
+- 允许在需要时使用双引号
+- 允许模板字符串使用反引号
+
+#### 逗号规范
+```javascript
+'comma-dangle': ['error', 'always-multiline'],
+'comma-style': ['error', 'last']
+```
+- 多行对象/数组末尾必须有逗号
+- 逗号必须在行尾
+
+#### 空格规范
+```javascript
+'block-spacing': ['error', 'always'],
+'object-curly-spacing': ['error', 'always']
+```
+- 代码块前后必须有空格
+- 对象花括号内部必须有空格
+
+### 开发环境规则
+
+#### 调试代码
+```javascript
+'no-console': process.env.NODE_ENV === 'development' ? 'off' : 'warn',
+'no-debugger': process.env.NODE_ENV === 'development' ? 'off' : 'warn'
+```
+- 开发环境允许使用 `console` 和 `debugger`
+- 生产环境警告使用这些语句
+
+## 忽略文件配置
+
+### .eslintignore
+项目配置了 `.eslintignore` 文件来忽略不需要检查的文件：
+- `node_modules/` - 第三方依赖
+- `dist/` - 构建输出
+- `*.min.js` - 压缩文件
+- `coverage/` - 测试覆盖率报告
+
+## 常见问题与解决方案
+
+### 1. TypeScript 类型错误
+**问题**: `@typescript-eslint/no-explicit-any` 错误
+**解决**: 使用具体类型替代 `any`
+```typescript
+// ❌ 错误
+const data: any = response.data;
+
+// ✅ 正确
+interface ApiResponse {
+  code: number;
+  data: unknown;
+}
+const data: ApiResponse = response.data;
+```
+
+### 2. 导入路径错误
+**问题**: `import/no-unresolved` 错误
+**解决**: 检查路径别名配置
+```typescript
+// 确保 tsconfig.json 和 vite.config.ts 中的路径别名一致
+// tsconfig.json
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### 3. Vue 组件规范错误
+**问题**: `vue/require-default-prop` 错误
+**解决**: 为所有 prop 添加默认值
+```vue
+<script setup lang="ts">
+interface Props {
+  title: string;
+  count?: number;
+}
+
+withDefaults(defineProps<Props>(), {
+  count: 0
+});
+</script>
+```
+
+description:
+globs:
+alwaysApply: false
+---

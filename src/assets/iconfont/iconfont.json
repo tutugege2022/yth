@@ -1,0 +1,149 @@
+{
+  "id": "4998855",
+  "name": "Integration",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "中油国际管道2025年一体化智能运维关键技术研究",
+  "glyphs": [
+    {
+      "icon_id": "10357217",
+      "name": "os",
+      "font_class": "qingting-",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "217197",
+      "name": "mac",
+      "font_class": "mac",
+      "unicode": "e667",
+      "unicode_decimal": 58983
+    },
+    {
+      "icon_id": "217224",
+      "name": "windows",
+      "font_class": "windows",
+      "unicode": "e668",
+      "unicode_decimal": 58984
+    },
+    {
+      "icon_id": "11806560",
+      "name": "服务器",
+      "font_class": "fuwuqi1",
+      "unicode": "e678",
+      "unicode_decimal": 59000
+    },
+    {
+      "icon_id": "15378548",
+      "name": "linux",
+      "font_class": "linux",
+      "unicode": "ebf7",
+      "unicode_decimal": 60407
+    },
+    {
+      "icon_id": "3701356",
+      "name": "activation layer",
+      "font_class": "activationlayer",
+      "unicode": "e632",
+      "unicode_decimal": 58930
+    },
+    {
+      "icon_id": "12292065",
+      "name": "机柜",
+      "font_class": "jigui-copy",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "1413445",
+      "name": "维护",
+      "font_class": "weihu",
+      "unicode": "e69f",
+      "unicode_decimal": 59039
+    },
+    {
+      "icon_id": "2462822",
+      "name": "资产管理",
+      "font_class": "zichanguanliBIM",
+      "unicode": "e607",
+      "unicode_decimal": 58887
+    },
+    {
+      "icon_id": "3020018",
+      "name": "二级-网络拓扑",
+      "font_class": "erji-wangluotuopu",
+      "unicode": "eaa5",
+      "unicode_decimal": 60069
+    },
+    {
+      "icon_id": "5387383",
+      "name": "电脑",
+      "font_class": "diannao",
+      "unicode": "eac0",
+      "unicode_decimal": 60096
+    },
+    {
+      "icon_id": "6410942",
+      "name": "网络拓扑图-01",
+      "font_class": "wangluotuoputu-",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "6776381",
+      "name": "摄像头_实体",
+      "font_class": "shexiangtou_shiti",
+      "unicode": "eca5",
+      "unicode_decimal": 60581
+    },
+    {
+      "icon_id": "10056255",
+      "name": "服务器",
+      "font_class": "fuwuqi",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "11834426",
+      "name": "监控驾驶舱",
+      "font_class": "jiankongjiashicang",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "16402056",
+      "name": "巡检管理",
+      "font_class": "xunjianguanli",
+      "unicode": "e6cd",
+      "unicode_decimal": 59085
+    },
+    {
+      "icon_id": "20679013",
+      "name": "网络端口-network-port-line",
+      "font_class": "wangluoduankou-network-port-line",
+      "unicode": "e76d",
+      "unicode_decimal": 59245
+    },
+    {
+      "icon_id": "35324103",
+      "name": "互相关注",
+      "font_class": "huxiangguanzhu",
+      "unicode": "e7a8",
+      "unicode_decimal": 59304
+    },
+    {
+      "icon_id": "39700157",
+      "name": "4G信号-12",
+      "font_class": "a-4Gxinhao-12",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "996744",
+      "name": "云",
+      "font_class": "ai30",
+      "unicode": "e693",
+      "unicode_decimal": 59027
+    }
+  ]
+}

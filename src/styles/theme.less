@@ -1,0 +1,708 @@
+// ============================================
+// 全局主题样式定义
+// 基于 Ant Design Vue 蓝色主题
+// ============================================
+
+// ============================================
+// 色彩系统
+// ============================================
+
+// 主色调 - 企业蓝
+@primary-color: #1677ff;
+@primary-color-hover: #4096ff;
+@primary-color-active: #0958d9;
+@primary-color-outline: rgba(22, 119, 255, 0.2);
+
+// 功能色彩
+@success-color: #52c41a;
+@warning-color: #faad14;
+@error-color: #ff4d4f;
+@info-color: #1677ff;
+
+// 中性色
+@text-color: #262626;
+@text-color-secondary: #8c8c8c;
+@text-color-disabled: #bfbfbf;
+@border-color-base: #d9d9d9;
+@border-color-split: #f0f0f0;
+@background-color-base: #f5f5f5;
+@background-color-light: #fafafa;
+
+// 深色主题色彩
+@dark-bg: #001529;
+@dark-bg-elevated: #002140;
+@dark-border-color: #303030;
+@dark-text-color: #ffffff;
+@dark-text-color-secondary: #a6a6a6;
+
+// ============================================
+// 字体系统
+// ============================================
+
+@font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+  sans-serif;
+@font-size-base: 14px;
+@font-size-lg: 16px;
+@font-size-sm: 12px;
+@font-size-xs: 10px;
+
+@font-weight-normal: 400;
+@font-weight-medium: 500;
+@font-weight-semibold: 600;
+@font-weight-bold: 700;
+
+@line-height-base: 1.5715;
+@line-height-lg: 1.5;
+@line-height-sm: 1.66667;
+
+// ============================================
+// 间距系统
+// ============================================
+
+@spacing-xs: 4px;
+@spacing-sm: 8px;
+@spacing-md: 12px;
+@spacing-lg: 16px;
+@spacing-xl: 24px;
+@spacing-xxl: 32px;
+
+// ============================================
+// 圆角系统
+// ============================================
+
+@border-radius-base: 6px;
+@border-radius-sm: 4px;
+@border-radius-lg: 8px;
+@border-radius-xl: 12px;
+
+// ============================================
+// 阴影系统
+// ============================================
+
+@box-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.15);
+@box-shadow-secondary: 0 2px 4px rgba(0, 0, 0, 0.12);
+@box-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.08);
+@box-shadow-heavy: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+// ============================================
+// 动画系统
+// ============================================
+
+@motion-duration-fast: 0.1s;
+@motion-duration-mid: 0.2s;
+@motion-duration-slow: 0.3s;
+
+@motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+@motion-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@motion-ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+
+// ============================================
+// 断点系统
+// ============================================
+
+@screen-xs: 480px;
+@screen-sm: 576px;
+@screen-md: 768px;
+@screen-lg: 992px;
+@screen-xl: 1200px;
+@screen-xxl: 1600px;
+
+// ============================================
+// 全局样式重置
+// ============================================
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: @font-family;
+  font-size: @font-size-base;
+  line-height: @line-height-base;
+  color: @text-color;
+  background-color: @background-color-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================
+// 布局样式
+// ============================================
+
+// 应用布局
+.app-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// 头部样式
+.app-header {
+  background: var(--color-bg-base);
+  padding: 0 @spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: @box-shadow-light;
+  z-index: 1000;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: all @motion-duration-mid @motion-ease-in-out;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      .logo-text {
+        font-size: 18px;
+        font-weight: @font-weight-bold;
+        color: var(--color-text);
+        margin-left: @spacing-sm;
+      }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: @spacing-sm;
+
+    .ant-btn {
+      color: var(--color-text);
+      border: none;
+      background: transparent;
+      border-radius: @border-radius-base;
+      transition: all @motion-duration-mid @motion-ease-in-out;
+
+      &:hover {
+        color: var(--color-primary);
+        background: var(--color-bg-light);
+      }
+    }
+  }
+}
+
+// 侧边栏样式
+.app-sider {
+  background: var(--color-bg-base);
+  border-right: 1px solid var(--color-border);
+  transition: all @motion-duration-mid @motion-ease-in-out;
+
+  .ant-menu {
+    background: var(--color-bg-base);
+    border-right: none;
+
+    .ant-menu-item {
+      margin: @spacing-xs @spacing-sm;
+      border-radius: @border-radius-base;
+      transition: all @motion-duration-mid @motion-ease-in-out;
+
+      &:hover {
+        background: var(--color-bg-light);
+      }
+
+      &.ant-menu-item-selected {
+        background: var(--color-primary);
+        color: var(--color-text);
+        width: calc(100% - 8px);
+
+        &:hover {
+          background: var(--color-primary-hover);
+        }
+      }
+    }
+
+    .ant-menu-submenu {
+      .ant-menu-submenu-title {
+        border-radius: @border-radius-base;
+        margin: @spacing-xs @spacing-sm;
+        transition: all @motion-duration-mid @motion-ease-in-out;
+
+        &:hover {
+          background: var(--color-bg-light);
+        }
+      }
+    }
+  }
+}
+
+// 主内容区样式
+.app-content {
+  background: var(--content-surface-bg);
+  padding: @spacing-xl;
+  overflow: auto;
+  flex: 1;
+
+  .ant-btn-link {
+    color: var(--color-primary) !important;
+    background: transparent !important;
+
+    &:hover {
+      color: var(--color-primary-hover) !important;
+    }
+    &:focus {
+      color: var(--color-primary-hover) !important;
+    }
+  }
+}
+
+.ant-tooltip-inner {
+  background: var(--color-bg-base) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border) !important;
+  &:before {
+    background-color: var(--color-bg-base) !important;
+  }
+}
+
+// ============================================
+// 页面样式
+// ============================================
+
+.com-wrap-container {
+  height: 100%;
+  background-color: @background-color-base;
+  padding: 10px;
+}
+
+// 页面头部
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  // margin-bottom: @spacing-xl;
+  padding: @spacing-md 0;
+  border-bottom: 1px solid @border-color-split;
+
+  .page-title {
+    font-size: 20px;
+    font-weight: @font-weight-semibold;
+    color: @text-color;
+    margin: 0;
+  }
+
+  .page-actions {
+    display: flex;
+    gap: @spacing-sm;
+  }
+}
+
+// 页面内容
+.page-content {
+  padding: @spacing-lg 0;
+}
+
+// 基础卡片
+.base-card {
+  border-radius: @border-radius-lg;
+  box-shadow: @box-shadow-secondary;
+  transition: all @motion-duration-mid @motion-ease-in-out;
+  border: 1px solid @border-color-split;
+  background: @background-color-light;
+  padding-bottom: @spacing-sm;
+
+  &:hover {
+    box-shadow: @box-shadow-base;
+  }
+
+  .ant-card-head {
+    border-bottom: 1px solid @border-color-split;
+    padding: @spacing-lg;
+
+    .ant-card-head-title {
+      font-weight: @font-weight-semibold;
+      color: @text-color;
+      font-size: @font-size-lg;
+    }
+  }
+}
+
+.ant-card .ant-card-body {
+  padding: 0;
+}
+// 统计卡片
+.stat-card {
+  .base-card();
+  text-align: center;
+
+  .ant-statistic {
+    .ant-statistic-title {
+      color: @text-color-secondary;
+      font-size: @font-size-base;
+      margin-bottom: @spacing-sm;
+    }
+
+    .ant-statistic-content {
+      font-size: 24px;
+      font-weight: @font-weight-bold;
+      color: @text-color;
+    }
+  }
+}
+
+// 图表卡片
+.chart-card {
+  .base-card();
+
+  .chart-container {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: @text-color-secondary;
+  }
+}
+
+// ============================================
+// 窗口/标题 通用工具类
+// ============================================
+.window-header {
+  background: var(--window-header-bg);
+}
+
+// 表格卡片
+.table-card {
+  .base-card();
+
+  .ant-table {
+    .ant-table-thead > tr > th {
+      background: @background-color-light;
+      color: @text-color;
+      font-weight: @font-weight-semibold;
+      border-bottom: 1px solid @border-color-split;
+    }
+
+    .ant-table-tbody > tr {
+      &:hover > td {
+        background: @background-color-base;
+      }
+    }
+  }
+}
+
+// ============================================
+// 按钮样式
+// ============================================
+
+// 基础按钮
+.base-button {
+  border-radius: @border-radius-base;
+  font-weight: @font-weight-medium;
+  transition: all @motion-duration-mid @motion-ease-in-out;
+  height: 32px;
+  padding: @spacing-sm @spacing-lg;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: @box-shadow-light;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// 主要按钮
+.primary-button {
+  .base-button();
+  background: @primary-color;
+  border-color: @primary-color;
+  color: @dark-text-color;
+
+  &:hover {
+    background: @primary-color-hover;
+    border-color: @primary-color-hover;
+  }
+
+  &:active {
+    background: @primary-color-active;
+    border-color: @primary-color-active;
+  }
+}
+
+// 次要按钮
+.secondary-button {
+  .base-button();
+  background: transparent;
+  border-color: @border-color-base;
+  color: @text-color;
+
+  &:hover {
+    border-color: @primary-color;
+    color: @primary-color;
+  }
+}
+
+// ============================================
+// 表单样式
+// ============================================
+
+// 表单容器
+.form-container {
+  .base-card();
+  max-width: 600px;
+  margin: 0 auto;
+
+  .ant-form-item {
+    margin-bottom: @spacing-lg;
+
+    .ant-form-item-label {
+      label {
+        font-weight: @font-weight-medium;
+        color: @text-color;
+      }
+    }
+
+    .ant-form-item-control {
+      .ant-input,
+      .ant-select-selector,
+      .ant-picker {
+        border-radius: @border-radius-base;
+        border-color: @border-color-base;
+        transition: all @motion-duration-mid @motion-ease-in-out;
+
+        &:hover {
+          border-color: @primary-color;
+        }
+
+        &:focus,
+        &.ant-input-focused,
+        &.ant-select-focused .ant-select-selector {
+          border-color: @primary-color;
+          box-shadow: 0 0 0 2px @primary-color-outline;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// 响应式工具类
+// ============================================
+
+// 响应式网格
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    grid-template-columns: 1fr;
+    gap: @spacing-lg;
+  }
+}
+
+// 响应式弹性布局
+.responsive-flex {
+  display: flex;
+  gap: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    flex-direction: column;
+    gap: @spacing-lg;
+  }
+}
+
+// 响应式间距
+.responsive-padding {
+  padding: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    padding: @spacing-lg;
+  }
+
+  @media (max-width: @screen-sm) {
+    padding: @spacing-md;
+  }
+}
+
+// ============================================
+// 动画工具类
+// ============================================
+
+// 基础过渡
+.transition-base {
+  transition: all @motion-duration-mid @motion-ease-in-out;
+}
+
+.transition-fast {
+  transition: all @motion-duration-fast @motion-ease-in-out;
+}
+
+.transition-slow {
+  transition: all @motion-duration-slow @motion-ease-in-out;
+}
+
+// 悬停效果
+.hover-lift {
+  transition: transform @motion-duration-mid @motion-ease-out;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.hover-scale {
+  transition: transform @motion-duration-mid @motion-ease-out;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hover-shadow {
+  transition: box-shadow @motion-duration-mid @motion-ease-in-out;
+
+  &:hover {
+    box-shadow: @box-shadow-base;
+  }
+}
+
+// ============================================
+// 工具类
+// ============================================
+
+// 文本工具类
+.text-primary {
+  color: @primary-color;
+}
+
+.text-success {
+  color: @success-color;
+}
+
+.text-warning {
+  color: @warning-color;
+}
+
+.text-error {
+  color: @error-color;
+}
+
+.text-secondary {
+  color: @text-color-secondary;
+}
+
+.text-disabled {
+  color: @text-color-disabled;
+}
+
+// 背景工具类
+.bg-primary {
+  background-color: @primary-color;
+}
+
+.bg-success {
+  background-color: @success-color;
+}
+
+.bg-warning {
+  background-color: @warning-color;
+}
+
+.bg-error {
+  background-color: @error-color;
+}
+
+.bg-light {
+  background-color: @background-color-light;
+}
+
+// 边框工具类
+.border-primary {
+  border-color: @primary-color;
+}
+
+.border-success {
+  border-color: @success-color;
+}
+
+.border-warning {
+  border-color: @warning-color;
+}
+
+.border-error {
+  border-color: @error-color;
+}
+
+// 间距工具类
+.m-0 {
+  margin: 0;
+}
+.m-xs {
+  margin: @spacing-xs;
+}
+.m-sm {
+  margin: @spacing-sm;
+}
+.m-md {
+  margin: @spacing-md;
+}
+.m-lg {
+  margin: @spacing-lg;
+}
+.m-xl {
+  margin: @spacing-xl;
+}
+
+.p-0 {
+  padding: 0;
+}
+.p-xs {
+  padding: @spacing-xs;
+}
+.p-sm {
+  padding: @spacing-sm;
+}
+.p-md {
+  padding: @spacing-md;
+}
+.p-lg {
+  padding: @spacing-lg;
+}
+.p-xl {
+  padding: @spacing-xl;
+}
+
+// 圆角工具类
+.rounded-sm {
+  border-radius: @border-radius-sm;
+}
+.rounded {
+  border-radius: @border-radius-base;
+}
+.rounded-lg {
+  border-radius: @border-radius-lg;
+}
+.rounded-xl {
+  border-radius: @border-radius-xl;
+}
+
+// 阴影工具类
+.shadow-light {
+  box-shadow: @box-shadow-light;
+}
+.shadow {
+  box-shadow: @box-shadow-secondary;
+}
+.shadow-lg {
+  box-shadow: @box-shadow-base;
+}
+.shadow-xl {
+  box-shadow: @box-shadow-heavy;
+}

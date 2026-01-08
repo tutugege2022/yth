@@ -1,0 +1,457 @@
+# UI 主题规范与设计系统指南
+
+## 设计理念
+
+基于 [Ant Design Vue 主题定制文档](https://2x.antdv.com/docs/vue/customize-theme-cn) 和项目 UI 图片，采用企业级蓝色主题，打造专业、现代、易用的运维平台界面。
+
+### 核心设计原则
+- **专业性**: 企业级运维平台的严谨和专业感
+- **现代性**: 简洁、清晰的视觉层次
+- **易用性**: 直观的操作流程和清晰的信息展示
+- **一致性**: 统一的视觉语言和交互模式
+
+## 全局样式变量系统
+
+### 色彩系统
+```less
+// 主色调 - 企业蓝
+@primary-color: #1677ff;           // 主蓝色
+@primary-color-hover: #4096ff;      // 主蓝色悬停
+@primary-color-active: #0958d9;     // 主蓝色激活
+@primary-color-outline: rgba(22, 119, 255, 0.2); // 主蓝色轮廓
+
+// 功能色彩
+@success-color: #52c41a;            // 成功色
+@warning-color: #faad14;            // 警告色
+@error-color: #ff4d4f;              // 错误色
+@info-color: #1677ff;               // 信息色
+
+// 中性色
+@text-color: #262626;               // 主文本色
+@text-color-secondary: #8c8c8c;     // 次要文本色
+@text-color-disabled: #bfbfbf;      // 禁用文本色
+@border-color-base: #d9d9d9;        // 基础边框色
+@border-color-split: #f0f0f0;       // 分割线色
+@background-color-base: #f5f5f5;    // 基础背景色
+@background-color-light: #fafafa;    // 浅色背景
+
+// 深色主题色彩
+@dark-bg: #001529;                  // 深色背景
+@dark-bg-elevated: #002140;         // 深色背景提升
+@dark-border-color: #303030;        // 深色边框
+@dark-text-color: #ffffff;          // 深色文本
+@dark-text-color-secondary: #a6a6a6; // 深色次要文本
+```
+
+### 字体系统
+```less
+@font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+@font-size-base: 14px;
+@font-size-lg: 16px;
+@font-size-sm: 12px;
+@font-size-xs: 10px;
+
+@font-weight-normal: 400;
+@font-weight-medium: 500;
+@font-weight-semibold: 600;
+@font-weight-bold: 700;
+
+@line-height-base: 1.5715;
+@line-height-lg: 1.5;
+@line-height-sm: 1.66667;
+```
+
+### 间距系统
+```less
+@spacing-xs: 4px;
+@spacing-sm: 8px;
+@spacing-md: 12px;
+@spacing-lg: 16px;
+@spacing-xl: 24px;
+@spacing-xxl: 32px;
+```
+
+### 圆角系统
+```less
+@border-radius-base: 6px;
+@border-radius-sm: 4px;
+@border-radius-lg: 8px;
+@border-radius-xl: 12px;
+```
+
+### 阴影系统
+```less
+@box-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.15);
+@box-shadow-secondary: 0 2px 4px rgba(0, 0, 0, 0.12);
+@box-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.08);
+@box-shadow-heavy: 0 4px 12px rgba(0, 0, 0, 0.2);
+```
+
+### 动画系统
+```less
+@motion-duration-fast: 0.1s;
+@motion-duration-mid: 0.2s;
+@motion-duration-slow: 0.3s;
+
+@motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+@motion-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@motion-ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+```
+
+### 断点系统
+```less
+@screen-xs: 480px;
+@screen-sm: 576px;
+@screen-md: 768px;
+@screen-lg: 992px;
+@screen-xl: 1200px;
+@screen-xxl: 1600px;
+```
+
+## 预定义样式类
+
+### 布局样式类
+```less
+// 应用布局
+.app-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// 头部样式
+.app-header {
+  background: @dark-bg;
+  padding: 0 @spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 1px solid @dark-border-color;
+  box-shadow: @box-shadow-light;
+  z-index: 1000;
+}
+
+// 侧边栏样式
+.app-sider {
+  background: @dark-bg;
+  border-right: 1px solid @dark-border-color;
+  transition: all @motion-duration-mid @motion-ease-in-out;
+}
+
+// 主内容区样式
+.app-content {
+  background: @background-color-base;
+  padding: @spacing-xl;
+  overflow: auto;
+  flex: 1;
+}
+```
+
+### 页面样式类
+```less
+// 页面容器
+.page-container {
+  min-height: 100%;
+  background: @background-color-base;
+}
+
+// 页面头部
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: @spacing-xl;
+  padding: @spacing-lg 0;
+  border-bottom: 1px solid @border-color-split;
+}
+
+// 页面内容
+.page-content {
+  padding: @spacing-lg 0;
+}
+```
+
+### 卡片样式类
+```less
+// 基础卡片
+.base-card {
+  border-radius: @border-radius-lg;
+  box-shadow: @box-shadow-secondary;
+  transition: all @motion-duration-mid @motion-ease-in-out;
+  border: 1px solid @border-color-split;
+  background: @background-color-light;
+
+  &:hover {
+    box-shadow: @box-shadow-base;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  .base-card();
+  text-align: center;
+}
+
+// 图表卡片
+.chart-card {
+  .base-card();
+}
+
+// 表格卡片
+.table-card {
+  .base-card();
+}
+```
+
+### 按钮样式类
+```less
+// 基础按钮
+.base-button {
+  border-radius: @border-radius-base;
+  font-weight: @font-weight-medium;
+  transition: all @motion-duration-mid @motion-ease-in-out;
+  height: 32px;
+  padding: @spacing-sm @spacing-lg;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: @box-shadow-light;
+  }
+}
+
+// 主要按钮
+.primary-button {
+  .base-button();
+  background: @primary-color;
+  border-color: @primary-color;
+  color: @dark-text-color;
+
+  &:hover {
+    background: @primary-color-hover;
+    border-color: @primary-color-hover;
+  }
+}
+
+// 次要按钮
+.secondary-button {
+  .base-button();
+  background: transparent;
+  border-color: @border-color-base;
+  color: @text-color;
+
+  &:hover {
+    border-color: @primary-color;
+    color: @primary-color;
+  }
+}
+```
+
+### 表单样式类
+```less
+// 表单容器
+.form-container {
+  .base-card();
+  max-width: 600px;
+  margin: 0 auto;
+}
+```
+
+### 响应式工具类
+```less
+// 响应式网格
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    grid-template-columns: 1fr;
+    gap: @spacing-lg;
+  }
+}
+
+// 响应式弹性布局
+.responsive-flex {
+  display: flex;
+  gap: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    flex-direction: column;
+    gap: @spacing-lg;
+  }
+}
+
+// 响应式间距
+.responsive-padding {
+  padding: @spacing-xl;
+
+  @media (max-width: @screen-md) {
+    padding: @spacing-lg;
+  }
+
+  @media (max-width: @screen-sm) {
+    padding: @spacing-md;
+  }
+}
+```
+
+### 动画工具类
+```less
+// 基础过渡
+.transition-base {
+  transition: all @motion-duration-mid @motion-ease-in-out;
+}
+
+.transition-fast {
+  transition: all @motion-duration-fast @motion-ease-in-out;
+}
+
+.transition-slow {
+  transition: all @motion-duration-slow @motion-ease-in-out;
+}
+
+// 悬停效果
+.hover-lift {
+  transition: transform @motion-duration-mid @motion-ease-out;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.hover-scale {
+  transition: transform @motion-duration-mid @motion-ease-out;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hover-shadow {
+  transition: box-shadow @motion-duration-mid @motion-ease-in-out;
+
+  &:hover {
+    box-shadow: @box-shadow-base;
+  }
+}
+```
+
+### 工具类
+```less
+// 文本颜色
+.text-primary { color: @primary-color; }
+.text-success { color: @success-color; }
+.text-warning { color: @warning-color; }
+.text-error { color: @error-color; }
+.text-secondary { color: @text-color-secondary; }
+.text-disabled { color: @text-color-disabled; }
+
+// 背景颜色
+.bg-primary { background-color: @primary-color; }
+.bg-success { background-color: @success-color; }
+.bg-warning { background-color: @warning-color; }
+.bg-error { background-color: @error-color; }
+.bg-light { background-color: @background-color-light; }
+
+// 边框颜色
+.border-primary { border-color: @primary-color; }
+.border-success { border-color: @success-color; }
+.border-warning { border-color: @warning-color; }
+.border-error { border-color: @error-color; }
+
+// 间距
+.m-0 { margin: 0; }
+.m-xs { margin: @spacing-xs; }
+.m-sm { margin: @spacing-sm; }
+.m-md { margin: @spacing-md; }
+.m-lg { margin: @spacing-lg; }
+.m-xl { margin: @spacing-xl; }
+
+.p-0 { padding: 0; }
+.p-xs { padding: @spacing-xs; }
+.p-sm { padding: @spacing-sm; }
+.p-md { padding: @spacing-md; }
+.p-lg { padding: @spacing-lg; }
+.p-xl { padding: @spacing-xl; }
+
+// 圆角
+.rounded-sm { border-radius: @border-radius-sm; }
+.rounded { border-radius: @border-radius-base; }
+.rounded-lg { border-radius: @border-radius-lg; }
+.rounded-xl { border-radius: @border-radius-xl; }
+
+// 阴影
+.shadow-light { box-shadow: @box-shadow-light; }
+.shadow { box-shadow: @box-shadow-secondary; }
+.shadow-lg { box-shadow: @box-shadow-base; }
+.shadow-xl { box-shadow: @box-shadow-heavy; }
+```
+
+## 最佳实践
+
+### 1. 色彩使用原则
+- **主色调**: 用于主要操作按钮、链接、重要信息
+- **功能色**: 用于状态提示、警告、错误信息
+- **中性色**: 用于文本、边框、背景
+- **深色**: 用于导航、头部等固定区域
+
+### 2. 间距使用原则
+- **基础间距**: 4px (xs), 8px (sm), 12px (md), 16px (lg), 24px (xl), 32px (xxl)
+- **组件间距**: 使用统一的间距系统
+- **页面间距**: 页面内容区域使用 24px 间距
+
+### 3. 字体使用原则
+- **标题**: 24px (h1), 20px (h2), 16px (h3), 14px (h4)
+- **正文**: 14px (默认), 12px (小号), 16px (大号)
+- **字重**: 400 (常规), 500 (中等), 600 (半粗), 700 (粗体)
+
+### 4. 阴影使用原则
+- **轻微阴影**: 用于卡片、按钮悬停
+- **中等阴影**: 用于模态框、下拉菜单
+- **重阴影**: 用于重要弹窗、通知
+
+### 5. 圆角使用原则
+- **小圆角**: 4px (按钮、输入框)
+- **中圆角**: 6px (卡片、菜单项)
+- **大圆角**: 8px (模态框、大卡片)
+
+### 6. 动画使用原则
+- **快速动画**: 0.1s (微交互)
+- **中等动画**: 0.2s (一般交互)
+- **慢速动画**: 0.3s (重要交互)
+
+### 7. 响应式设计原则
+- **移动优先**: 从小屏幕开始设计
+- **断点系统**: 使用预定义的断点
+- **弹性布局**: 使用 flex 和 grid 布局
+
+## 开发规范
+
+### 1. 样式文件组织
+```
+src/styles/
+├── theme.less          # 主题变量定义
+├── index.less          # 样式入口文件
+└── LESS_CONFIG.md      # 配置说明文档
+```
+
+### 2. 组件样式规范
+- 使用 `scoped` 样式避免污染
+- 优先使用主题变量
+- 使用预定义样式类
+- 遵循 BEM 命名规范
+
+### 3. 性能优化
+- 避免过度嵌套（不超过 3 层）
+- 合理使用变量
+- 避免重复计算
+- 使用 CSS 变量优化
+
+### 4. 可维护性
+- 统一的命名规范
+- 清晰的文件结构
+- 详细的注释说明
+- 版本控制友好
+
+这个主题规范将确保 fe-integration-om 项目具有统一、专业、现代的企业级 UI 设计，提供优秀的用户体验。

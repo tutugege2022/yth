@@ -1,0 +1,483 @@
+## 组件开发规范
+
+### 1. 页面主组件规范
+
+```vue
+<!-- src/views/dashboard/index.vue -->
+<template>
+  <div class="dashboard-page">
+    <!-- 页面头部 -->
+    <PageHeader :title="$t('dashboard.title')" />
+    
+    <!-- 页面内容 -->
+    <div class="dashboard-content">
+      <!-- 使用页面私有组件 -->
+      <DashboardStats />
+      <DashboardCharts />
+      <DashboardTable />
+    </div>
+    
+    <!-- 页面底部 -->
+    <PageFooter />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { message } from 'ant-design-vue';
+import { 
+  DashboardOutlined, 
+  UserOutlined 
+} from '@ant-design/icons-vue';
+
+// 导入页面私有组件
+import DashboardStats from './components/DashboardStats.vue';
+import DashboardCharts from './components/DashboardCharts.vue';
+import DashboardTable from './components/DashboardTable.vue';
+
+// 导入页面私有组合式函数
+import { useDashboardData } from './composables/useDashboardData';
+import { useDashboardEvent } from './composables/useDashboardEvent';
+
+// 导入页面私有类型
+import type { DashboardData } from './types';
+
+// 导入公共组件
+import PageHeader from '@/components/PageHeader/index.vue';
+import PageFooter from '@/components/PageFooter/index.vue';
+
+// 导入公共工具
+import { formatDate } from '@/utils/dateUtils';
+import { validateData } from '@/utils/validateUtils';
+
+// 导入状态管理
+import { useUserStore } from '@/store/modules/user';
+
+// 国际化
+const { t } = useI18n();
+
+// 状态管理
+const userStore = useUserStore();
+
+// 页面数据
+const { 
+  dashboardData, 
+  loading, 
+  error,
+  fetchDashboardData 
+} = useDashboardData();
+
+// 页面事件
+const { 
+  handleRefresh, 
+  handleExport 
+} = useDashboardEvent();
+
+// 页面初始化
+onMounted(async () => {
+  try {
+    await fetchDashboardData();
+  } catch (error) {
+    message.error(t('dashboard.loadError'));
+  }
+});
+</script>
+
+<style scoped lang="less">
+.dashboard-page {
+  padding: 24px;
+  background: #f5f5f5;
+  
+  .dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+}
+</style>
+```
+
+### 2. 页面私有组件规范
+
+```vue
+<!-- src/views/dashboard/components/DashboardStats.vue -->
+<template>
+  <a-card class="dashboard-stats" :loading="loading">
+    <template #title>
+      <span class="stats-title">
+        <DashboardOutlined />
+        {{ $t('dashboard.stats.title') }}
+      </span>
+    </template>
+    
+    <div class="stats-content">
+      <a-row :gutter="16">
+        <a-col :span="6" v-for="stat in statsData" :key="stat.key">
+          <a-statistic
+            :title="stat.title"
+            :value="stat.value"
+            :precision="stat.precision"
+            :value-style="stat.style"
+          />
+        </a-col>
+      </a-row>
+    </div>
+  </a-card>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { DashboardOutlined } from '@ant-design/icons-vue';
+import type { StatItem } from '../types';
+
+// Props 定义
+interface Props {
+  data?: StatItem[];
+  loading?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  data: () => [],
+  loading: false,
+});
+
+// Emits 定义
+const emit = defineEmits<{
+  refresh: [];
+  export: [data: StatItem[]];
+}>();
+
+// 国际化
+const { t } = useI18n();
+
+// 计算属性
+const statsData = computed(() => {
+  return props.data.map(item => ({
+    ...item,
+    title: t(item.titleKey),
+    style: { color: item.color || '#1890ff' }
+  }));
+});
+
+// 事件处理
+const handleRefresh = () => {
+  emit('refresh');
+};
+
+const handleExport = () => {
+  emit('export', props.data);
+};
+</script>
+
+<style scoped lang="less">
+.dashboard-stats {
+  .stats-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .stats-content {
+    margin-top: 16px;
+  }
+}
+</style>
+```
+
+### 3. 类型定义规范
+
+```typescript
+// src/views/dashboard/types/index.ts
+export interface DashboardData {
+  totalUsers: number;
+  activeUsers: number;
+  totalDevices: number;
+  onlineDevices: number;
+}
+
+// 组件 Props 类型
+export interface DashboardStatsProps {
+  data?: StatItem[];
+  loading?: boolean;
+}
+
+// 组件 Emits 类型
+export interface DashboardStatsEmits {
+  refresh: [];
+  export: [data: StatItem[]];
+}
+```
+
+## 公共组件开发规范
+
+### 1. 基础组件结构
+
+```vue
+<!-- src/components/BaseTable/index.vue -->
+<template>
+  <div class="base-table">
+    <a-table
+      :columns="columns"
+      :data-source="dataSource"
+      :loading="loading"
+      :pagination="pagination"
+      :row-selection="rowSelection"
+      @change="handleTableChange"
+      @selection-change="handleSelectionChange"
+    >
+      <!-- 插槽支持 -->
+      <template #headerCell="{ column }">
+        <slot name="headerCell" :column="column" />
+      </template>
+      
+      <template #bodyCell="{ column, record }">
+        <slot name="bodyCell" :column="column" :record="record" />
+      </template>
+    </a-table>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { TableProps } from 'ant-design-vue';
+import type { BaseTableProps, BaseTableEmits } from './types';
+
+// Props 定义
+const props = withDefaults(defineProps<BaseTableProps>(), {
+  loading: false,
+  rowSelection: undefined,
+  pagination: () => ({
+    current: 1,
+    pageSize: 10,
+    total: 0,
+    showSizeChanger: true,
+    showQuickJumper: true,
+  }),
+});
+
+// Emits 定义
+const emit = defineEmits<BaseTableEmits>();
+
+// 事件处理
+const handleTableChange: TableProps['onChange'] = (pagination, filters, sorter) => {
+  emit('change', pagination, filters, sorter);
+};
+
+const handleSelectionChange = (selectedRowKeys: string[], selectedRows: any[]) => {
+  emit('selection-change', selectedRowKeys, selectedRows);
+};
+</script>
+
+<style scoped lang="less">
+.base-table {
+  .ant-table-wrapper {
+    background: #fff;
+    border-radius: 8px;
+  }
+}
+</style>
+```
+
+### 2. 组件类型定义
+
+```typescript
+// src/components/BaseTable/types.ts
+import type { TableProps } from 'ant-design-vue';
+
+export interface BaseTableProps {
+  columns: any[];
+  dataSource: any[];
+  loading?: boolean;
+  pagination?: any;
+  rowSelection?: any;
+}
+
+export interface BaseTableEmits {
+  change: [pagination: any, filters: any, sorter: any];
+  'selection-change': [selectedRowKeys: string[], selectedRows: any[]];
+}
+```
+
+## 工具函数开发规范
+
+### 1. 日期工具函数
+
+```typescript
+// src/utils/dateUtils.ts
+import dayjs from 'dayjs';
+
+/**
+ * 格式化日期
+ * @param date 日期
+ * @param format 格式
+ * @returns 格式化后的日期字符串
+ */
+export function formatDate(date: Date | string | number, format = 'YYYY-MM-DD'): string {
+  return dayjs(date).format(format);
+}
+
+```
+
+### 2. Excel 导出函数
+```typescript
+/**
+ * Excel 导出工具函数
+ * 使用 xlsx 包将数据导出为 Excel 文件
+ * @param data 表格数据（数组对象）
+ * @param columns 列定义（包含 dataIndex 和 title）
+ * @param fileName 导出文件名（不含扩展名）
+ */
+import * as XLSX from 'xlsx';
+
+/**
+ * 导出数据为 Excel
+ * @param data 表格数据
+ * @param columns 列定义
+ * @param fileName 文件名
+ */
+export function exportToExcel(
+  data: Record<string, any>[],
+  columns: { dataIndex: string; title: string }[],
+  fileName = '导出数据'
+) {
+  // 生成表头
+  const header = columns.map(col => col.title);
+  // 生成数据行
+  const rows = data.map(row =>
+    columns.map(col => row[col.dataIndex])
+  );
+  // 合并表头和数据
+  const worksheetData = [header, ...rows];
+  // 创建 worksheet
+  const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+  // 创建 workbook
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+  // 导出文件
+  XLSX.writeFile(workbook, `${fileName}.xlsx`);
+}
+ 
+// 使用示例：
+// exportToExcel(tableData, columns, '主机列表');
+/*
+columns 示例:
+[
+  { dataIndex: 'name', title: '设备名称' },
+  { dataIndex: 'ip', title: 'IP地址' },
+  ...
+]
+tableData 示例:
+[
+  { name: '服务器A', ip: '192.168.1.1', ... },
+  ...
+]
+*/
+
+
+```
+
+## 状态管理规范
+
+### 1. Pinia Store 结构
+
+```typescript
+// src/store/modules/user.ts
+import { defineStore } from 'pinia';
+import { ref, computed } from 'vue';
+import type { UserInfo } from '@/types/user';
+import { userApi } from '@/api/modules/user';
+
+export const useUserStore = defineStore('user', () => {
+  // 状态
+  const userInfo = ref<UserInfo | null>(null);
+  const token = ref<string | null>(null);
+  const loading = ref(false);
+  
+  // 计算属性
+  const isLoggedIn = computed(() => !!token.value);
+  const userName = computed(() => userInfo.value?.name || '');
+  
+  // 获取用户信息
+  const fetchUserInfo = async () => {
+    try {
+      loading.value = true;
+      const response = await userApi.getUserInfo();
+      userInfo.value = response;
+    } catch (error) {
+      console.error('获取用户信息失败:', error);
+      throw error;
+    } finally {
+      loading.value = false;
+    }
+  };
+  
+  // 设置 Token
+  const setToken = (newToken: string) => {
+    token.value = newToken;
+  };
+  
+  // 清除用户信息
+  const clearUserInfo = () => {
+    userInfo.value = null;
+    token.value = null;
+  };
+  
+  return {
+    userInfo,
+    token,
+    loading,
+    isLoggedIn,
+    userName,
+    fetchUserInfo,
+    setToken,
+    clearUserInfo,
+  };
+});
+```
+
+## 指令开发规范
+
+### 1. 防抖指令示例
+
+```typescript
+// src/directives/debounce.ts
+import type { Directive } from 'vue';
+
+export const debounce: Directive = {
+  mounted(el, binding) {
+    const { value, arg = 300 } = binding;
+    let timer: NodeJS.Timeout;
+    
+    el.addEventListener('click', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        value();
+      }, Number(arg));
+    });
+  },
+};
+```
+
+## 多语言配置规范
+
+### 1. 语言文件结构
+
+```typescript
+// src/locale/lang/zh.ts
+export default {
+  common: {
+    confirm: '确认',
+    cancel: '取消',
+    save: '保存',
+    delete: '删除',
+    edit: '编辑',
+    add: '添加',
+    search: '搜索',
+    reset: '重置',
+  },
+  // 其他模块...
+};
+```
