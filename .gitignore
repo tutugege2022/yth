@@ -11,3 +11,5 @@ node_modules
 
 stats.html
 
+# 忽略构建产物目录
+dist
